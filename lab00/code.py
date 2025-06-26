@@ -1,17 +1,15 @@
 def get_airspeed_velocity_of(unladen_swallow):
   if unladen_swallow.type == "african":
-    return # redacted
+    return 11  # meters per second
   elif unladen_swallow.type == "european":
-    return # redacted
+    return 24  # meters per second
 
 # pretend there's code here...
 
 def fizzbuzz(num):
-  if str(num) in ["15"]:
-    print(f"{num}: fizzbuzz")
-  elif str(num) in ["3", "6", "9", "12", "15", "18"]:
+  if num % 3 == 0:  # check if divisible by 3
     print(f"{num}: fizz")
-  elif str(num) in ["5", "10", "15"]:
+  if num % 5 == 0:  # check if divisible by 5
     print(f"{num}: buzz")
 
 for i in range(1, 20):
