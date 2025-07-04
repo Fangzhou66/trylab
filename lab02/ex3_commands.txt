@@ -7,7 +7,7 @@ b check_number
 r
 s
 bt
-b 31 if letter == '0'
+b 31 if letter=='0'
 c
 p letter
 p is_in_range

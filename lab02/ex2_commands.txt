@@ -5,13 +5,13 @@
 # Please add your commands below this line
 start
 n
-s
+n
 s
 s
 p password
 fin
 s
 n
-p length <= 10
+p $
 p length
 q
