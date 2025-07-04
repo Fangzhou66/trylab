@@ -4,14 +4,14 @@
 
 # Please add your commands below this line
 start
-next
-next
-step
-step
-print password
-finish
-step
-next
-print (length < 8 && length > 20)
-print length
-quit
+n
+n
+s
+s
+p password
+fin
+s
+n
+p (length < 8 && length > 20)
+p length
+q
