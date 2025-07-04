@@ -12,11 +12,16 @@ struct Student {
 int main() {
   // TODO: declare a variable student of type struct Student
   // Note: this struct is stored on the stack
+<<<<<<< HEAD
   struct Student student;
+=======
+  ________________ student;
+>>>>>>> a7763a124fce842954452db606f5fbbdce54e92e
 
   // TODO: print out the size of a struct Student
   // While this may seem out of place now, it will be useful in the future!
   // Hint: there's an operator that can calculate this for you!
+<<<<<<< HEAD
   printf("Size of a struct Student: %lu bytes\n", sizeof(struct Student));
 
   // TODO: set student's id field to 5
@@ -25,6 +30,16 @@ int main() {
 
   // TODO: print out student's id field
   printf("Student's ID: %d\n", student.id);
+=======
+  printf("Size of a struct Student: %lu bytes\n", ______);
+
+  // TODO: set student's id field to 5
+  // Hint: the dot notation accesses a struct's fields
+  ______.______ = 5;
+
+  // TODO: print out student's id field
+  printf("Student's ID: %d\n", ______);
+>>>>>>> a7763a124fce842954452db606f5fbbdce54e92e
 
   return 0;
 }
