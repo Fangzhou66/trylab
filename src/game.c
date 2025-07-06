@@ -23,8 +23,76 @@ static void update_head(game_t *game, unsigned int snum);
 
 /* Task 1 */
 game_t *create_default_game() {
-  // TODO: Implement this function.
-  return NULL;
+  // Allocate memory for the game struct
+  game_t *game = (game_t *)malloc(sizeof(game_t));
+  if (game == NULL) {
+    return NULL;
+  }
+
+  // Set up the game dimensions
+  game->num_rows = 18;
+  game->num_snakes = 1;
+
+  // Allocate memory for the board (array of char pointers)
+  game->board = (char **)malloc(game->num_rows * sizeof(char *));
+  if (game->board == NULL) {
+    free(game);
+    return NULL;
+  }
+
+  // Allocate memory for each row and initialize the board
+  for (unsigned int i = 0; i < game->num_rows; i++) {
+    game->board[i] = (char *)malloc(22 * sizeof(char)); // 20 chars + '\n' + '\0'
+    if (game->board[i] == NULL) {
+      // Free previously allocated rows
+      for (unsigned int j = 0; j < i; j++) {
+        free(game->board[j]);
+      }
+      free(game->board);
+      free(game);
+      return NULL;
+    }
+  }
+
+  // Initialize the board with the default layout
+  strcpy(game->board[0],  "####################\n");
+  strcpy(game->board[1],  "#                  #\n");
+  strcpy(game->board[2],  "# d>D    *         #\n");
+  strcpy(game->board[3],  "#                  #\n");
+  strcpy(game->board[4],  "#                  #\n");
+  strcpy(game->board[5],  "#                  #\n");
+  strcpy(game->board[6],  "#                  #\n");
+  strcpy(game->board[7],  "#                  #\n");
+  strcpy(game->board[8],  "#                  #\n");
+  strcpy(game->board[9],  "#                  #\n");
+  strcpy(game->board[10], "#                  #\n");
+  strcpy(game->board[11], "#                  #\n");
+  strcpy(game->board[12], "#                  #\n");
+  strcpy(game->board[13], "#                  #\n");
+  strcpy(game->board[14], "#                  #\n");
+  strcpy(game->board[15], "#                  #\n");
+  strcpy(game->board[16], "#                  #\n");
+  strcpy(game->board[17], "####################\n");
+
+  // Allocate memory for the snake
+  game->snakes = (snake_t *)malloc(sizeof(snake_t));
+  if (game->snakes == NULL) {
+    for (unsigned int i = 0; i < game->num_rows; i++) {
+      free(game->board[i]);
+    }
+    free(game->board);
+    free(game);
+    return NULL;
+  }
+
+  // Initialize the snake
+  game->snakes[0].tail_row = 2;
+  game->snakes[0].tail_col = 2;
+  game->snakes[0].head_row = 2;
+  game->snakes[0].head_col = 4;
+  game->snakes[0].live = true;
+
+  return game;
 }
 
 /* Task 2 */
