@@ -97,37 +97,166 @@ bool test_is_vowel() {
 /* Task 4.1 */
 
 bool test_is_tail() {
-  // TODO: Implement this function.
+  // Test valid tail characters
+  if (!assert_true("is_tail('w')", is_tail('w'))) return false;
+  if (!assert_true("is_tail('a')", is_tail('a'))) return false;
+  if (!assert_true("is_tail('s')", is_tail('s'))) return false;
+  if (!assert_true("is_tail('d')", is_tail('d'))) return false;
+  
+  // Test invalid tail characters
+  if (!assert_false("is_tail('W')", is_tail('W'))) return false;
+  if (!assert_false("is_tail('A')", is_tail('A'))) return false;
+  if (!assert_false("is_tail('S')", is_tail('S'))) return false;
+  if (!assert_false("is_tail('D')", is_tail('D'))) return false;
+  if (!assert_false("is_tail('^')", is_tail('^'))) return false;
+  if (!assert_false("is_tail('<')", is_tail('<'))) return false;
+  if (!assert_false("is_tail('v')", is_tail('v'))) return false;
+  if (!assert_false("is_tail('>')", is_tail('>'))) return false;
+  if (!assert_false("is_tail('x')", is_tail('x'))) return false;
+  if (!assert_false("is_tail('#')", is_tail('#'))) return false;
+  if (!assert_false("is_tail('*')", is_tail('*'))) return false;
+  if (!assert_false("is_tail(' ')", is_tail(' '))) return false;
+  
   return true;
 }
 
 bool test_is_head() {
-  // TODO: Implement this function.
+  // Test valid head characters
+  if (!assert_true("is_head('W')", is_head('W'))) return false;
+  if (!assert_true("is_head('A')", is_head('A'))) return false;
+  if (!assert_true("is_head('S')", is_head('S'))) return false;
+  if (!assert_true("is_head('D')", is_head('D'))) return false;
+  if (!assert_true("is_head('x')", is_head('x'))) return false;
+  
+  // Test invalid head characters
+  if (!assert_false("is_head('w')", is_head('w'))) return false;
+  if (!assert_false("is_head('a')", is_head('a'))) return false;
+  if (!assert_false("is_head('s')", is_head('s'))) return false;
+  if (!assert_false("is_head('d')", is_head('d'))) return false;
+  if (!assert_false("is_head('^')", is_head('^'))) return false;
+  if (!assert_false("is_head('<')", is_head('<'))) return false;
+  if (!assert_false("is_head('v')", is_head('v'))) return false;
+  if (!assert_false("is_head('>')", is_head('>'))) return false;
+  if (!assert_false("is_head('#')", is_head('#'))) return false;
+  if (!assert_false("is_head('*')", is_head('*'))) return false;
+  if (!assert_false("is_head(' ')", is_head(' '))) return false;
+  
   return true;
 }
 
 bool test_is_snake() {
-  // TODO: Implement this function.
+  // Test all valid snake characters
+  // Tail characters
+  if (!assert_true("is_snake('w')", is_snake('w'))) return false;
+  if (!assert_true("is_snake('a')", is_snake('a'))) return false;
+  if (!assert_true("is_snake('s')", is_snake('s'))) return false;
+  if (!assert_true("is_snake('d')", is_snake('d'))) return false;
+  
+  // Body characters
+  if (!assert_true("is_snake('^')", is_snake('^'))) return false;
+  if (!assert_true("is_snake('<')", is_snake('<'))) return false;
+  if (!assert_true("is_snake('v')", is_snake('v'))) return false;
+  if (!assert_true("is_snake('>')", is_snake('>'))) return false;
+  
+  // Head characters
+  if (!assert_true("is_snake('W')", is_snake('W'))) return false;
+  if (!assert_true("is_snake('A')", is_snake('A'))) return false;
+  if (!assert_true("is_snake('S')", is_snake('S'))) return false;
+  if (!assert_true("is_snake('D')", is_snake('D'))) return false;
+  if (!assert_true("is_snake('x')", is_snake('x'))) return false;
+  
+  // Test invalid characters
+  if (!assert_false("is_snake('#')", is_snake('#'))) return false;
+  if (!assert_false("is_snake('*')", is_snake('*'))) return false;
+  if (!assert_false("is_snake(' ')", is_snake(' '))) return false;
+  if (!assert_false("is_snake('e')", is_snake('e'))) return false;
+  if (!assert_false("is_snake('Z')", is_snake('Z'))) return false;
+  
   return true;
 }
 
 bool test_body_to_tail() {
-  // TODO: Implement this function.
+  // Test valid conversions
+  if (!assert_equals_char("body_to_tail('^')", 'w', body_to_tail('^'))) return false;
+  if (!assert_equals_char("body_to_tail('<')", 'a', body_to_tail('<'))) return false;
+  if (!assert_equals_char("body_to_tail('v')", 's', body_to_tail('v'))) return false;
+  if (!assert_equals_char("body_to_tail('>')", 'd', body_to_tail('>'))) return false;
+  
+  // Test undefined behavior (should return '?')
+  if (!assert_equals_char("body_to_tail('W')", '?', body_to_tail('W'))) return false;
+  if (!assert_equals_char("body_to_tail('a')", '?', body_to_tail('a'))) return false;
+  if (!assert_equals_char("body_to_tail('#')", '?', body_to_tail('#'))) return false;
+  
   return true;
 }
 
 bool test_head_to_body() {
-  // TODO: Implement this function.
+  // Test valid conversions
+  if (!assert_equals_char("head_to_body('W')", '^', head_to_body('W'))) return false;
+  if (!assert_equals_char("head_to_body('A')", '<', head_to_body('A'))) return false;
+  if (!assert_equals_char("head_to_body('S')", 'v', head_to_body('S'))) return false;
+  if (!assert_equals_char("head_to_body('D')", '>', head_to_body('D'))) return false;
+  
+  // Test undefined behavior (should return '?')
+  if (!assert_equals_char("head_to_body('w')", '?', head_to_body('w'))) return false;
+  if (!assert_equals_char("head_to_body('^')", '?', head_to_body('^'))) return false;
+  if (!assert_equals_char("head_to_body('x')", '?', head_to_body('x'))) return false;
+  if (!assert_equals_char("head_to_body('#')", '?', head_to_body('#'))) return false;
+  
   return true;
 }
 
 bool test_get_next_row() {
-  // TODO: Implement this function.
+  // Test downward movement
+  if (!assert_equals_unsigned_int("get_next_row(5, 'v')", 6, get_next_row(5, 'v'))) return false;
+  if (!assert_equals_unsigned_int("get_next_row(5, 's')", 6, get_next_row(5, 's'))) return false;
+  if (!assert_equals_unsigned_int("get_next_row(5, 'S')", 6, get_next_row(5, 'S'))) return false;
+  
+  // Test upward movement
+  if (!assert_equals_unsigned_int("get_next_row(5, '^')", 4, get_next_row(5, '^'))) return false;
+  if (!assert_equals_unsigned_int("get_next_row(5, 'w')", 4, get_next_row(5, 'w'))) return false;
+  if (!assert_equals_unsigned_int("get_next_row(5, 'W')", 4, get_next_row(5, 'W'))) return false;
+  
+  // Test no vertical movement
+  if (!assert_equals_unsigned_int("get_next_row(5, '>')", 5, get_next_row(5, '>'))) return false;
+  if (!assert_equals_unsigned_int("get_next_row(5, '<')", 5, get_next_row(5, '<'))) return false;
+  if (!assert_equals_unsigned_int("get_next_row(5, 'd')", 5, get_next_row(5, 'd'))) return false;
+  if (!assert_equals_unsigned_int("get_next_row(5, 'D')", 5, get_next_row(5, 'D'))) return false;
+  if (!assert_equals_unsigned_int("get_next_row(5, 'a')", 5, get_next_row(5, 'a'))) return false;
+  if (!assert_equals_unsigned_int("get_next_row(5, 'A')", 5, get_next_row(5, 'A'))) return false;
+  if (!assert_equals_unsigned_int("get_next_row(5, '#')", 5, get_next_row(5, '#'))) return false;
+  
+  // Test edge cases
+  if (!assert_equals_unsigned_int("get_next_row(0, 'v')", 1, get_next_row(0, 'v'))) return false;
+  if (!assert_equals_unsigned_int("get_next_row(1, '^')", 0, get_next_row(1, '^'))) return false;
+  
   return true;
 }
 
 bool test_get_next_col() {
-  // TODO: Implement this function.
+  // Test rightward movement
+  if (!assert_equals_unsigned_int("get_next_col(5, '>')", 6, get_next_col(5, '>'))) return false;
+  if (!assert_equals_unsigned_int("get_next_col(5, 'd')", 6, get_next_col(5, 'd'))) return false;
+  if (!assert_equals_unsigned_int("get_next_col(5, 'D')", 6, get_next_col(5, 'D'))) return false;
+  
+  // Test leftward movement
+  if (!assert_equals_unsigned_int("get_next_col(5, '<')", 4, get_next_col(5, '<'))) return false;
+  if (!assert_equals_unsigned_int("get_next_col(5, 'a')", 4, get_next_col(5, 'a'))) return false;
+  if (!assert_equals_unsigned_int("get_next_col(5, 'A')", 4, get_next_col(5, 'A'))) return false;
+  
+  // Test no horizontal movement
+  if (!assert_equals_unsigned_int("get_next_col(5, '^')", 5, get_next_col(5, '^'))) return false;
+  if (!assert_equals_unsigned_int("get_next_col(5, 'v')", 5, get_next_col(5, 'v'))) return false;
+  if (!assert_equals_unsigned_int("get_next_col(5, 'w')", 5, get_next_col(5, 'w'))) return false;
+  if (!assert_equals_unsigned_int("get_next_col(5, 'W')", 5, get_next_col(5, 'W'))) return false;
+  if (!assert_equals_unsigned_int("get_next_col(5, 's')", 5, get_next_col(5, 's'))) return false;
+  if (!assert_equals_unsigned_int("get_next_col(5, 'S')", 5, get_next_col(5, 'S'))) return false;
+  if (!assert_equals_unsigned_int("get_next_col(5, '#')", 5, get_next_col(5, '#'))) return false;
+  
+  // Test edge cases
+  if (!assert_equals_unsigned_int("get_next_col(0, '>')", 1, get_next_col(0, '>'))) return false;
+  if (!assert_equals_unsigned_int("get_next_col(1, '<')", 0, get_next_col(1, '<'))) return false;
+  
   return true;
 }
 
