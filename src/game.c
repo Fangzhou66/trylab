@@ -97,8 +97,30 @@ game_t *create_default_game() {
 
 /* Task 2 */
 void free_game(game_t *game) {
-  // TODO: Implement this function.
-  return;
+  // Check if game is NULL
+  if (game == NULL) {
+    return;
+  }
+
+  // Free the board
+  if (game->board != NULL) {
+    // Free each row
+    for (unsigned int i = 0; i < game->num_rows; i++) {
+      if (game->board[i] != NULL) {
+        free(game->board[i]);
+      }
+    }
+    // Free the array of row pointers
+    free(game->board);
+  }
+
+  // Free the snakes array
+  if (game->snakes != NULL) {
+    free(game->snakes);
+  }
+
+  // Free the game struct itself
+  free(game);
 }
 
 /* Task 3 */
