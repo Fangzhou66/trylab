@@ -495,12 +495,75 @@ game_t *load_board(FILE *fp) {
   fill in the head row and col in the struct.
 */
 static void find_head(game_t *game, unsigned int snum) {
-  // TODO: Implement this function.
-  return;
+  // Get the snake we're working with
+  snake_t *snake = &(game->snakes[snum]);
+  
+  // Start from the tail position
+  unsigned int cur_row = snake->tail_row;
+  unsigned int cur_col = snake->tail_col;
+  
+  // Get the character at the tail position
+  char cur_char = get_board_at(game, cur_row, cur_col);
+  
+  // Trace through the snake until we find the head
+  while (!is_head(cur_char)) {
+    // Move to the next position based on the current character
+    cur_row = get_next_row(cur_row, cur_char);
+    cur_col = get_next_col(cur_col, cur_char);
+    
+    // Get the character at the new position
+    cur_char = get_board_at(game, cur_row, cur_col);
+  }
+  
+  // We found the head, update the snake struct
+  snake->head_row = cur_row;
+  snake->head_col = cur_col;
 }
 
 /* Task 6.2 */
 game_t *initialize_snakes(game_t *game) {
-  // TODO: Implement this function.
-  return NULL;
+  // First, count the number of snakes by looking for tail characters
+  unsigned int snake_count = 0;
+  for (unsigned int row = 0; row < game->num_rows; row++) {
+    for (unsigned int col = 0; game->board[row][col] != '\0'; col++) {
+      if (is_tail(game->board[row][col])) {
+        snake_count++;
+      }
+    }
+  }
+  
+  // Set the number of snakes
+  game->num_snakes = snake_count;
+  
+  // If there are no snakes, just return
+  if (snake_count == 0) {
+    game->snakes = NULL;
+    return game;
+  }
+  
+  // Allocate memory for the snakes array
+  game->snakes = (snake_t *)malloc(snake_count * sizeof(snake_t));
+  if (game->snakes == NULL) {
+    return NULL;
+  }
+  
+  // Find each snake's tail and initialize the snake structs
+  unsigned int snake_index = 0;
+  for (unsigned int row = 0; row < game->num_rows; row++) {
+    for (unsigned int col = 0; game->board[row][col] != '\0'; col++) {
+      if (is_tail(game->board[row][col])) {
+        // Initialize this snake
+        game->snakes[snake_index].tail_row = row;
+        game->snakes[snake_index].tail_col = col;
+        game->snakes[snake_index].live = true;
+        
+        // Use find_head to find the head position
+        find_head(game, snake_index);
+        
+        snake_index++;
+      }
+    }
+  }
+  
+  return game;
 }
