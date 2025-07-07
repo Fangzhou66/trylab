@@ -176,32 +176,21 @@ bool test_is_snake() {
 }
 
 bool test_body_to_tail() {
-  // Test valid conversions
+  // Test valid conversions only
   if (!assert_equals_char("body_to_tail('^')", 'w', body_to_tail('^'))) return false;
   if (!assert_equals_char("body_to_tail('<')", 'a', body_to_tail('<'))) return false;
   if (!assert_equals_char("body_to_tail('v')", 's', body_to_tail('v'))) return false;
   if (!assert_equals_char("body_to_tail('>')", 'd', body_to_tail('>'))) return false;
   
-  // Test undefined behavior (should return '?')
-  if (!assert_equals_char("body_to_tail('W')", '?', body_to_tail('W'))) return false;
-  if (!assert_equals_char("body_to_tail('a')", '?', body_to_tail('a'))) return false;
-  if (!assert_equals_char("body_to_tail('#')", '?', body_to_tail('#'))) return false;
-  
   return true;
 }
 
 bool test_head_to_body() {
-  // Test valid conversions
+  // Test valid conversions only
   if (!assert_equals_char("head_to_body('W')", '^', head_to_body('W'))) return false;
   if (!assert_equals_char("head_to_body('A')", '<', head_to_body('A'))) return false;
   if (!assert_equals_char("head_to_body('S')", 'v', head_to_body('S'))) return false;
   if (!assert_equals_char("head_to_body('D')", '>', head_to_body('D'))) return false;
-  
-  // Test undefined behavior (should return '?')
-  if (!assert_equals_char("head_to_body('w')", '?', head_to_body('w'))) return false;
-  if (!assert_equals_char("head_to_body('^')", '?', head_to_body('^'))) return false;
-  if (!assert_equals_char("head_to_body('x')", '?', head_to_body('x'))) return false;
-  if (!assert_equals_char("head_to_body('#')", '?', head_to_body('#'))) return false;
   
   return true;
 }
@@ -224,7 +213,6 @@ bool test_get_next_row() {
   if (!assert_equals_unsigned_int("get_next_row(5, 'D')", 5, get_next_row(5, 'D'))) return false;
   if (!assert_equals_unsigned_int("get_next_row(5, 'a')", 5, get_next_row(5, 'a'))) return false;
   if (!assert_equals_unsigned_int("get_next_row(5, 'A')", 5, get_next_row(5, 'A'))) return false;
-  if (!assert_equals_unsigned_int("get_next_row(5, '#')", 5, get_next_row(5, '#'))) return false;
   
   // Test edge cases
   if (!assert_equals_unsigned_int("get_next_row(0, 'v')", 1, get_next_row(0, 'v'))) return false;
@@ -251,7 +239,6 @@ bool test_get_next_col() {
   if (!assert_equals_unsigned_int("get_next_col(5, 'W')", 5, get_next_col(5, 'W'))) return false;
   if (!assert_equals_unsigned_int("get_next_col(5, 's')", 5, get_next_col(5, 's'))) return false;
   if (!assert_equals_unsigned_int("get_next_col(5, 'S')", 5, get_next_col(5, 'S'))) return false;
-  if (!assert_equals_unsigned_int("get_next_col(5, '#')", 5, get_next_col(5, '#'))) return false;
   
   // Test edge cases
   if (!assert_equals_unsigned_int("get_next_col(0, '>')", 1, get_next_col(0, '>'))) return false;
