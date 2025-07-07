@@ -125,8 +125,15 @@ void free_game(game_t *game) {
 
 /* Task 3 */
 void print_board(game_t *game, FILE *fp) {
-  // TODO: Implement this function.
-  return;
+  // Check if game and fp are valid
+  if (game == NULL || fp == NULL) {
+    return;
+  }
+
+  // Print each row of the board
+  for (unsigned int i = 0; i < game->num_rows; i++) {
+    fprintf(fp, "%s", game->board[i]);
+  }
 }
 
 /*
