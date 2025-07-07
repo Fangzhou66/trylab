@@ -378,14 +378,112 @@ void update_game(game_t *game, int (*add_food)(game_t *game)) {
 
 /* Task 5.1 */
 char *read_line(FILE *fp) {
-  // TODO: Implement this function.
-  return NULL;
+  // Initial buffer size
+  size_t buffer_size = 128;
+  char *buffer = (char *)malloc(buffer_size);
+  if (buffer == NULL) {
+    return NULL;
+  }
+  
+  // Read line using fgets
+  if (fgets(buffer, (int)buffer_size, fp) == NULL) {
+    // Either EOF or error
+    free(buffer);
+    return NULL;
+  }
+  
+  // Check if we got the whole line
+  size_t len = strlen(buffer);
+  
+  // If buffer was too small, keep reading
+  while (len > 0 && buffer[len - 1] != '\n' && !feof(fp)) {
+    // Resize buffer
+    size_t new_size = buffer_size * 2;
+    char *new_buffer = (char *)realloc(buffer, new_size);
+    if (new_buffer == NULL) {
+      free(buffer);
+      return NULL;
+    }
+    buffer = new_buffer;
+    
+    // Read more
+    if (fgets(buffer + len, (int)(new_size - len), fp) == NULL) {
+      break;
+    }
+    
+    buffer_size = new_size;
+    len = strlen(buffer);
+  }
+  
+  // Resize to exact size needed
+  char *final_buffer = (char *)realloc(buffer, len + 1);
+  if (final_buffer == NULL) {
+    // If realloc fails, return original buffer
+    return buffer;
+  }
+  
+  return final_buffer;
 }
 
 /* Task 5.2 */
 game_t *load_board(FILE *fp) {
-  // TODO: Implement this function.
-  return NULL;
+  // Allocate memory for game struct
+  game_t *game = (game_t *)malloc(sizeof(game_t));
+  if (game == NULL) {
+    return NULL;
+  }
+  
+  // Initialize fields
+  game->num_rows = 0;
+  game->num_snakes = 0;
+  game->snakes = NULL;
+  game->board = NULL;
+  
+  // Count rows first to allocate the board array
+  size_t capacity = 10;
+  char **rows = (char **)malloc(capacity * sizeof(char *));
+  if (rows == NULL) {
+    free(game);
+    return NULL;
+  }
+  
+  // Read all lines
+  char *line;
+  while ((line = read_line(fp)) != NULL) {
+    // Grow array if needed
+    if (game->num_rows >= capacity) {
+      capacity *= 2;
+      char **new_rows = (char **)realloc(rows, capacity * sizeof(char *));
+      if (new_rows == NULL) {
+        // Free everything allocated so far
+        for (unsigned int i = 0; i < game->num_rows; i++) {
+          free(rows[i]);
+        }
+        free(rows);
+        free(game);
+        return NULL;
+      }
+      rows = new_rows;
+    }
+    
+    rows[game->num_rows] = line;
+    game->num_rows++;
+  }
+  
+  // If no rows were read, clean up and return NULL
+  if (game->num_rows == 0) {
+    free(rows);
+    free(game);
+    return NULL;
+  }
+  
+  // Resize to exact size needed
+  game->board = (char **)realloc(rows, game->num_rows * sizeof(char *));
+  if (game->board == NULL) {
+    game->board = rows; // Use original if realloc fails
+  }
+  
+  return game;
 }
 
 /*
