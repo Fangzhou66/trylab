@@ -368,6 +368,14 @@ class TestInitializeZero(unittest.TestCase):
         t.input_scalar("a0", -5)
         t.call("initialize_zero")
         t.execute(code=36)
+    
+    def test_malloc_failure(self):
+        # Test malloc failure
+        t = AssemblyTest(self, "../coverage-src/initialize_zero.s")
+        t.input_scalar("a0", 5)
+        t.call("initialize_zero")
+        # The fail parameter simulates malloc returning 0 (failure)
+        t.execute(fail="malloc", code=26)
 
     # Add other test cases if neccesary
 
