@@ -587,5 +587,9 @@ cython_debug/
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
 
-### 61C Lab ###
-!/*/tests/reference-output/*.out
+# Auto-generated assembly files
+test-src/
+
+# Test output files
+output.bin
+*-output.bin

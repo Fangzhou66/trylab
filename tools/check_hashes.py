@@ -6,57 +6,36 @@ import sys
 proj_dir_path = Path(__file__).parent.parent
 
 starter_file_hashes = {
-    "Makefile": "34ecc67a8aeb130bdb487a48dc0accb6",
-    "src/asserts.c": "648664cf922ff7f54ce71e83bd317aed",
-    "src/asserts.h": "33a33244ac4375be119b8e62859516f2",
-    "src/snake_utils.c": "056d0689fbfbbc0d064309afcc1fc3d4",
-    "src/snake_utils.h": "7395bfbfb92e08a9c21a9a6d7a8c24b0",
-    "src/game.h": "4229f62f5be234f7447595e0f46e697d",
-    "src/unit_tests.c": "a3197b718290c79a0e2826fbcb1d33b7",
-    "tests/01-simple-in.snk": "9300d4767e059a3056a9bf4bd5455b20",
-    "tests/01-simple-ref.snk": "7d1aa30890d6d7f38b4c8fe864680532",
-    "tests/02-direction-in.snk": "6d3d008aae31e41adf17c715564a5c5f",
-    "tests/02-direction-ref.snk": "08aee417af99bb6136def17a2bd0c914",
-    "tests/03-tail-in.snk": "8be00656f21d4671ee451ccb5df7df41",
-    "tests/03-tail-ref.snk": "39693c6555691e6500ff8646d7ec7086",
-    "tests/04-food-in.snk": "b236cd1818fdb6b049061f7748e87bc4",
-    "tests/04-food-ref.snk": "556ea29cc495ca2b8edb05502975ccc7",
-    "tests/05-wall-in.snk": "ae995ac0b27e6937fd3d9448a06c1aa0",
-    "tests/05-wall-ref.snk": "8cae377fa2345b77f623de82f2f06fbd",
-    "tests/06-small-in.snk": "98c8a9f69382dd2158cacf5ead11aa87",
-    "tests/06-small-ref.snk": "2fc8189234af65fbda486597f7dd767b",
-    "tests/07-medium-in.snk": "ed4fef20e8fe1182d43dbea0bbda7cf2",
-    "tests/07-medium-ref.snk": "49cee1475c3d6b5d01278da0d7f12471",
-    "tests/08-multisnake-in.snk": "65e25ff843b119c753dedae6833a9b94",
-    "tests/08-multisnake-ref.snk": "4b90bdb046d4df04d0f1daf4fb5ca35a",
-    "tests/09-everything-in.snk": "0a83f0b008bd5d21c3aaa51ee5ccc7e2",
-    "tests/09-everything-ref.snk": "bea3e40f65c36efb26f40640e64fb977",
-    "tests/10-filled-in.snk": "5e653dc1f54af62de43a2e09a2e10e92",
-    "tests/10-filled-ref.snk": "d3ab39e78d19db2598ebbd48679fa683",
-    "tests/11-manyclose-in.snk": "4849186f4b6c58f4f258328bfec1d08a",
-    "tests/11-manyclose-ref.snk": "8e840cea5f73ba8beca0c3ce1f583ce9",
-    "tests/12-corner-in.snk": "21bb8673e2b7e1133ca242921ea29958",
-    "tests/12-corner-ref.snk": "74e2673c3c39cefaf67dc337e243edac",
-    "tests/13-sus-in.snk": "9911f05dad20f1e9192a5bd6e8d24ad7",
-    "tests/13-sus-ref.snk": "9911f05dad20f1e9192a5bd6e8d24ad7",
-    "tests/14-orochi-in.snk": "5a089a599db6f98ef1f5c6dc1017bca2",
-    "tests/14-orochi-ref.snk": "8c0593b325d315e96628214441b9db14",
-    "tests/15-hydra-in.snk": "665783b4d161546f8351cd42db89fd4e",
-    "tests/15-hydra-ref.snk": "764211dbba8c731ba258b5d0918a6454",
-    "tests/16-huge-in.snk": "b86a77d7348b0d33ac3144b42dd3c52e",
-    "tests/16-huge-ref.snk": "413f750dd777172aad6b6e88c06fa015",
-    "tests/17-wide-in.snk": "5e0a8abd91dd106c79a706ba115f457e",
-    "tests/17-wide-ref.snk": "ee78b7b2b6e040762f3d8717678d7b90",
-    "tests/18-tall-in.snk": "21e33117457ea25568e26b6a793bddb8",
-    "tests/18-tall-ref.snk": "1b4f849831c4623595471c3f6bb93a7a",
-    "tests/19-101-127-in.snk": "f5d73f7dcc8c323376dbd71416fe1693",
-    "tests/19-101-127-ref.snk": "f5d73f7dcc8c323376dbd71416fe1693",
-    "tests/20-long-line-in.snk": "2c39d3df540b9ecbabca82191ade9222",
-    "tests/20-long-line-ref.snk": "2c39d3df540b9ecbabca82191ade9222",
-    "tests/21-bigL-in.snk": "8184091120d1c5460f11197e65ce0ddf",
-    "tests/21-bigL-ref.snk": "ee4cba65687f2563ef7e90181239ddf2",
-    "tools/test_nonexistent_input_file.sh": "1caf6fb696559a8ade6823ee447b51fa",
+    "convert.py": "a38bce8aa5e6297812426f843e23023f",
+    "framework.py": "9ac4d66cd94b4c2c4b6a147fc4fc430e",
+    "src/utils.s": "dde84da8d1f0cd38a5aee55f81049f84",
+    "tests/chain-1/batch0-input.bin": "ce7224a6338c437d7a7a76ced7558f4d",
+    "tests/chain-1/batch0-m0.bin": "718df00fe5047410dd1c5f40405c1286",
+    "tests/chain-1/batch0-m1.bin": "7b5ed6b448c1dfd08383cde788f8c29f",
+    "tests/chain-1/batch0-reference.bin": "4b81c535f801a54bbfd9502d204a540e",
+    "tests/chain-1/batch1-input.bin": "d9ab23909fbb3229409c5dd9e865e838",
+    "tests/chain-1/batch1-m0.bin": "7dcc6e37756fa1cd5ed13a13660fc122",
+    "tests/chain-1/batch1-m1.bin": "71ddfbcbf589f68e9361d2da78b3a927",
+    "tests/chain-1/batch1-reference.bin": "e14d1e5cb561ea93adb551072b385ab0",
+    "tests/chain-1/chain.s": "d0a1d801588c416f2ea8f161ca917bb2",
+    "tests/classify-1/input.bin": "37a2283f5c69c342946cad8073b58fca",
+    "tests/classify-1/m0.bin": "718df00fe5047410dd1c5f40405c1286",
+    "tests/classify-1/m1.bin": "7b5ed6b448c1dfd08383cde788f8c29f",
+    "tests/classify-1/reference.bin": "58793807e443612b003668708f92fdbd",
+    "tests/classify-2/input.bin": "37a2283f5c69c342946cad8073b58fca",
+    "tests/classify-2/m0.bin": "718df00fe5047410dd1c5f40405c1286",
+    "tests/classify-2/m1.bin": "7b5ed6b448c1dfd08383cde788f8c29f",
+    "tests/classify-2/reference.bin": "58793807e443612b003668708f92fdbd",
+    "tests/classify-3/input.bin": "893dc01bc4629189cd161563442c3d99",
+    "tests/classify-3/m0.bin": "d863e92ae209896813122cc37b868c2e",
+    "tests/classify-3/m1.bin": "ed1972db0da36cc7610f84d4544edc8f",
+    "tests/classify-3/reference.bin": "0033be7f707097087fdac5e262bff95c",
+    "tests/read-matrix-1/input.bin": "718df00fe5047410dd1c5f40405c1286",
+    "tests/read-matrix-2/input.bin": "ce7224a6338c437d7a7a76ced7558f4d",
+    "tests/read-matrix-3/input.bin": "d9ab23909fbb3229409c5dd9e865e838",
+    "tests/write-matrix-1/reference.bin": "718df00fe5047410dd1c5f40405c1286",
 }
+
 
 def check_hash(rel_path_str):
     if rel_path_str not in starter_file_hashes:
@@ -70,11 +49,13 @@ def check_hash(rel_path_str):
         return (False, f"{rel_path_str} was changed from starter")
     return (True, f"{rel_path_str} matches starter file")
 
-passed_all = True
-for rel_path_str in starter_file_hashes.keys():
-    passed, reason = check_hash(rel_path_str)
-    if not passed:
-        passed_all = False
-        print(f"Error: {reason}", file=sys.stderr)
-if not passed_all:
-    sys.exit(1)
+
+def check_hashes():
+    passed_all = True
+    for rel_path_str in starter_file_hashes.keys():
+        passed, reason = check_hash(rel_path_str)
+        if not passed:
+            passed_all = False
+            print(f"Error: {reason}", file=sys.stderr)
+    if not passed_all:
+        sys.exit(1)
