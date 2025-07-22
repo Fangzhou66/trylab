@@ -113,7 +113,7 @@ classify:
     
     # Allocate space for o = matmul(m1, h)
     # o dimensions: m1_rows x h_cols (which is input_cols)
-    mul t0, s9, s11  # m1_rows * input_cols
+    mul t0, s8, s11  # m1_rows * input_cols
     slli a0, t0, 2   # multiply by 4 for bytes
     jal malloc
     beqz a0, error_malloc
