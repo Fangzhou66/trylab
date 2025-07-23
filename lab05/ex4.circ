@@ -92,6 +92,106 @@
       <a name="output" val="true"/>
       <a name="width" val="16"/>
     </comp>
+    <comp lib="2" loc="(700,240)" name="Multiplexer">
+      <a name="select" val="4"/>
+      <a name="width" val="16"/>
+    </comp>
+    <comp loc="(350,100)" name="rot1"/>
+    <comp loc="(350,140)" name="rot2"/>
+    <comp loc="(350,200)" name="rot4"/>
+    <comp loc="(450,300)" name="rot8"/>
+    <comp loc="(350,180)" name="rot1"/>
+    <comp loc="(450,180)" name="rot2"/>
+    <comp loc="(350,260)" name="rot1"/>
+    <comp loc="(450,260)" name="rot2"/>
+    <comp loc="(550,260)" name="rot4"/>
+    <comp loc="(350,340)" name="rot1"/>
+    <comp loc="(450,340)" name="rot2"/>
+    <comp loc="(550,340)" name="rot4"/>
+    <comp loc="(350,420)" name="rot8"/>
+    <comp loc="(450,420)" name="rot1"/>
+    <comp loc="(350,460)" name="rot8"/>
+    <comp loc="(450,460)" name="rot2"/>
+    <comp loc="(350,500)" name="rot8"/>
+    <comp loc="(450,500)" name="rot1"/>
+    <comp loc="(550,500)" name="rot2"/>
+    <comp loc="(350,540)" name="rot8"/>
+    <comp loc="(450,540)" name="rot4"/>
+    <comp loc="(350,580)" name="rot8"/>
+    <comp loc="(450,580)" name="rot1"/>
+    <comp loc="(550,580)" name="rot4"/>
+    <comp loc="(350,620)" name="rot8"/>
+    <comp loc="(450,620)" name="rot2"/>
+    <comp loc="(550,620)" name="rot4"/>
+    <comp loc="(350,660)" name="rot8"/>
+    <comp loc="(450,660)" name="rot1"/>
+    <comp loc="(550,660)" name="rot2"/>
+    <comp loc="(650,660)" name="rot4"/>
+    <wire from="(220,80)" to="(250,80)"/>
+    <wire from="(250,80)" to="(250,100)"/>
+    <wire from="(250,100)" to="(270,100)"/>
+    <wire from="(250,80)" to="(660,80)"/>
+    <wire from="(250,100)" to="(250,140)"/>
+    <wire from="(250,140)" to="(270,140)"/>
+    <wire from="(250,140)" to="(250,180)"/>
+    <wire from="(250,180)" to="(270,180)"/>
+    <wire from="(250,180)" to="(250,200)"/>
+    <wire from="(250,200)" to="(270,200)"/>
+    <wire from="(250,200)" to="(250,260)"/>
+    <wire from="(250,260)" to="(270,260)"/>
+    <wire from="(250,260)" to="(250,300)"/>
+    <wire from="(250,300)" to="(370,300)"/>
+    <wire from="(250,300)" to="(250,340)"/>
+    <wire from="(250,340)" to="(270,340)"/>
+    <wire from="(250,340)" to="(250,420)"/>
+    <wire from="(250,420)" to="(270,420)"/>
+    <wire from="(250,420)" to="(250,460)"/>
+    <wire from="(250,460)" to="(270,460)"/>
+    <wire from="(250,460)" to="(250,500)"/>
+    <wire from="(250,500)" to="(270,500)"/>
+    <wire from="(250,500)" to="(250,540)"/>
+    <wire from="(250,540)" to="(270,540)"/>
+    <wire from="(250,540)" to="(250,580)"/>
+    <wire from="(250,580)" to="(270,580)"/>
+    <wire from="(250,580)" to="(250,620)"/>
+    <wire from="(250,620)" to="(270,620)"/>
+    <wire from="(250,620)" to="(250,660)"/>
+    <wire from="(250,660)" to="(270,660)"/>
+    <wire from="(350,100)" to="(660,100)"/>
+    <wire from="(350,140)" to="(660,120)"/>
+    <wire from="(350,180)" to="(370,180)"/>
+    <wire from="(450,180)" to="(660,140)"/>
+    <wire from="(350,200)" to="(660,160)"/>
+    <wire from="(350,260)" to="(370,260)"/>
+    <wire from="(450,260)" to="(470,260)"/>
+    <wire from="(550,260)" to="(660,180)"/>
+    <wire from="(450,300)" to="(660,200)"/>
+    <wire from="(350,340)" to="(370,340)"/>
+    <wire from="(450,340)" to="(470,340)"/>
+    <wire from="(550,340)" to="(660,220)"/>
+    <wire from="(350,420)" to="(370,420)"/>
+    <wire from="(450,420)" to="(660,240)"/>
+    <wire from="(350,460)" to="(370,460)"/>
+    <wire from="(450,460)" to="(660,260)"/>
+    <wire from="(350,500)" to="(370,500)"/>
+    <wire from="(450,500)" to="(470,500)"/>
+    <wire from="(550,500)" to="(660,280)"/>
+    <wire from="(350,540)" to="(370,540)"/>
+    <wire from="(450,540)" to="(660,300)"/>
+    <wire from="(350,580)" to="(370,580)"/>
+    <wire from="(450,580)" to="(470,580)"/>
+    <wire from="(550,580)" to="(660,320)"/>
+    <wire from="(350,620)" to="(370,620)"/>
+    <wire from="(450,620)" to="(470,620)"/>
+    <wire from="(550,620)" to="(660,340)"/>
+    <wire from="(350,660)" to="(370,660)"/>
+    <wire from="(450,660)" to="(470,660)"/>
+    <wire from="(550,660)" to="(570,660)"/>
+    <wire from="(650,660)" to="(660,360)"/>
+    <wire from="(220,160)" to="(680,160)"/>
+    <wire from="(680,160)" to="(680,260)"/>
+    <wire from="(700,240)" to="(900,240)"/>
+    <wire from="(900,80)" to="(900,240)"/>
   </circuit>
   <circuit name="rot1">
     <a name="appearance" val="custom"/>
@@ -113,12 +213,59 @@
       <a name="appearance" val="NewPins"/>
       <a name="width" val="16"/>
     </comp>
+    <comp lib="0" loc="(210,80)" name="Splitter">
+      <a name="appear" val="center"/>
+      <a name="bit10" val="1"/>
+      <a name="bit11" val="1"/>
+      <a name="bit12" val="1"/>
+      <a name="bit13" val="1"/>
+      <a name="bit14" val="1"/>
+      <a name="bit15" val="1"/>
+      <a name="bit2" val="1"/>
+      <a name="bit3" val="1"/>
+      <a name="bit4" val="1"/>
+      <a name="bit5" val="1"/>
+      <a name="bit6" val="1"/>
+      <a name="bit7" val="1"/>
+      <a name="bit8" val="1"/>
+      <a name="bit9" val="1"/>
+      <a name="incoming" val="16"/>
+    </comp>
+    <comp lib="0" loc="(290,70)" name="Splitter">
+      <a name="appear" val="center"/>
+      <a name="bit1" val="0"/>
+      <a name="bit10" val="0"/>
+      <a name="bit11" val="0"/>
+      <a name="bit12" val="0"/>
+      <a name="bit13" val="0"/>
+      <a name="bit14" val="0"/>
+      <a name="bit15" val="1"/>
+      <a name="bit2" val="0"/>
+      <a name="bit3" val="0"/>
+      <a name="bit4" val="0"/>
+      <a name="bit5" val="0"/>
+      <a name="bit6" val="0"/>
+      <a name="bit7" val="0"/>
+      <a name="bit8" val="0"/>
+      <a name="bit9" val="0"/>
+      <a name="facing" val="west"/>
+      <a name="incoming" val="16"/>
+    </comp>
     <comp lib="0" loc="(660,80)" name="Pin">
       <a name="appearance" val="NewPins"/>
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="width" val="16"/>
     </comp>
+    <wire from="(170,80)" to="(210,80)"/>
+    <wire from="(220,80)" to="(230,80)"/>
+    <wire from="(230,70)" to="(270,70)"/>
+    <wire from="(230,80)" to="(250,80)"/>
+    <wire from="(250,60)" to="(250,80)"/>
+    <wire from="(250,60)" to="(270,60)"/>
+    <wire from="(290,70)" to="(650,70)"/>
+    <wire from="(650,70)" to="(650,80)"/>
+    <wire from="(650,80)" to="(660,80)"/>
   </circuit>
   <circuit name="rot2">
     <a name="appearance" val="custom"/>
@@ -140,12 +287,59 @@
       <a name="appearance" val="NewPins"/>
       <a name="width" val="16"/>
     </comp>
+    <comp lib="0" loc="(210,80)" name="Splitter">
+      <a name="appear" val="center"/>
+      <a name="bit1" val="0"/>
+      <a name="bit10" val="1"/>
+      <a name="bit11" val="1"/>
+      <a name="bit12" val="1"/>
+      <a name="bit13" val="1"/>
+      <a name="bit14" val="1"/>
+      <a name="bit15" val="1"/>
+      <a name="bit2" val="1"/>
+      <a name="bit3" val="1"/>
+      <a name="bit4" val="1"/>
+      <a name="bit5" val="1"/>
+      <a name="bit6" val="1"/>
+      <a name="bit7" val="1"/>
+      <a name="bit8" val="1"/>
+      <a name="bit9" val="1"/>
+      <a name="incoming" val="16"/>
+    </comp>
+    <comp lib="0" loc="(290,70)" name="Splitter">
+      <a name="appear" val="center"/>
+      <a name="bit1" val="0"/>
+      <a name="bit10" val="0"/>
+      <a name="bit11" val="0"/>
+      <a name="bit12" val="0"/>
+      <a name="bit13" val="0"/>
+      <a name="bit14" val="1"/>
+      <a name="bit15" val="1"/>
+      <a name="bit2" val="0"/>
+      <a name="bit3" val="0"/>
+      <a name="bit4" val="0"/>
+      <a name="bit5" val="0"/>
+      <a name="bit6" val="0"/>
+      <a name="bit7" val="0"/>
+      <a name="bit8" val="0"/>
+      <a name="bit9" val="0"/>
+      <a name="facing" val="west"/>
+      <a name="incoming" val="16"/>
+    </comp>
     <comp lib="0" loc="(660,80)" name="Pin">
       <a name="appearance" val="NewPins"/>
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="width" val="16"/>
     </comp>
+    <wire from="(170,80)" to="(210,80)"/>
+    <wire from="(220,80)" to="(230,80)"/>
+    <wire from="(230,70)" to="(270,70)"/>
+    <wire from="(230,80)" to="(250,80)"/>
+    <wire from="(250,60)" to="(250,80)"/>
+    <wire from="(250,60)" to="(270,60)"/>
+    <wire from="(290,70)" to="(660,70)"/>
+    <wire from="(660,70)" to="(660,80)"/>
   </circuit>
   <circuit name="rot4">
     <a name="appearance" val="custom"/>
@@ -167,12 +361,60 @@
       <a name="appearance" val="NewPins"/>
       <a name="width" val="16"/>
     </comp>
+    <comp lib="0" loc="(210,80)" name="Splitter">
+      <a name="appear" val="center"/>
+      <a name="bit1" val="0"/>
+      <a name="bit10" val="1"/>
+      <a name="bit11" val="1"/>
+      <a name="bit12" val="1"/>
+      <a name="bit13" val="1"/>
+      <a name="bit14" val="1"/>
+      <a name="bit15" val="1"/>
+      <a name="bit2" val="0"/>
+      <a name="bit3" val="0"/>
+      <a name="bit4" val="1"/>
+      <a name="bit5" val="1"/>
+      <a name="bit6" val="1"/>
+      <a name="bit7" val="1"/>
+      <a name="bit8" val="1"/>
+      <a name="bit9" val="1"/>
+      <a name="incoming" val="16"/>
+    </comp>
+    <comp lib="0" loc="(290,70)" name="Splitter">
+      <a name="appear" val="center"/>
+      <a name="bit1" val="0"/>
+      <a name="bit10" val="0"/>
+      <a name="bit11" val="0"/>
+      <a name="bit12" val="1"/>
+      <a name="bit13" val="1"/>
+      <a name="bit14" val="1"/>
+      <a name="bit15" val="1"/>
+      <a name="bit2" val="0"/>
+      <a name="bit3" val="0"/>
+      <a name="bit4" val="0"/>
+      <a name="bit5" val="0"/>
+      <a name="bit6" val="0"/>
+      <a name="bit7" val="0"/>
+      <a name="bit8" val="0"/>
+      <a name="bit9" val="0"/>
+      <a name="facing" val="west"/>
+      <a name="incoming" val="16"/>
+    </comp>
     <comp lib="0" loc="(660,80)" name="Pin">
       <a name="appearance" val="NewPins"/>
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="width" val="16"/>
     </comp>
+    <wire from="(170,80)" to="(210,80)"/>
+    <wire from="(220,80)" to="(230,80)"/>
+    <wire from="(230,70)" to="(270,70)"/>
+    <wire from="(230,80)" to="(250,80)"/>
+    <wire from="(250,60)" to="(250,80)"/>
+    <wire from="(250,60)" to="(270,60)"/>
+    <wire from="(290,70)" to="(630,70)"/>
+    <wire from="(630,70)" to="(630,80)"/>
+    <wire from="(630,80)" to="(660,80)"/>
   </circuit>
   <circuit name="rot8">
     <a name="appearance" val="custom"/>
@@ -194,11 +436,59 @@
       <a name="appearance" val="NewPins"/>
       <a name="width" val="16"/>
     </comp>
+    <comp lib="0" loc="(210,80)" name="Splitter">
+      <a name="appear" val="center"/>
+      <a name="bit1" val="0"/>
+      <a name="bit10" val="1"/>
+      <a name="bit11" val="1"/>
+      <a name="bit12" val="1"/>
+      <a name="bit13" val="1"/>
+      <a name="bit14" val="1"/>
+      <a name="bit15" val="1"/>
+      <a name="bit2" val="0"/>
+      <a name="bit3" val="0"/>
+      <a name="bit4" val="0"/>
+      <a name="bit5" val="0"/>
+      <a name="bit6" val="0"/>
+      <a name="bit7" val="0"/>
+      <a name="bit8" val="1"/>
+      <a name="bit9" val="1"/>
+      <a name="incoming" val="16"/>
+    </comp>
+    <comp lib="0" loc="(290,70)" name="Splitter">
+      <a name="appear" val="center"/>
+      <a name="bit1" val="0"/>
+      <a name="bit10" val="1"/>
+      <a name="bit11" val="1"/>
+      <a name="bit12" val="1"/>
+      <a name="bit13" val="1"/>
+      <a name="bit14" val="1"/>
+      <a name="bit15" val="1"/>
+      <a name="bit2" val="0"/>
+      <a name="bit3" val="0"/>
+      <a name="bit4" val="0"/>
+      <a name="bit5" val="0"/>
+      <a name="bit6" val="0"/>
+      <a name="bit7" val="0"/>
+      <a name="bit8" val="0"/>
+      <a name="bit9" val="0"/>
+      <a name="facing" val="west"/>
+      <a name="incoming" val="16"/>
+    </comp>
     <comp lib="0" loc="(660,80)" name="Pin">
       <a name="appearance" val="NewPins"/>
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="width" val="16"/>
     </comp>
+    <wire from="(170,80)" to="(210,80)"/>
+    <wire from="(220,80)" to="(230,80)"/>
+    <wire from="(230,70)" to="(270,70)"/>
+    <wire from="(230,80)" to="(250,80)"/>
+    <wire from="(250,60)" to="(250,80)"/>
+    <wire from="(250,60)" to="(270,60)"/>
+    <wire from="(290,70)" to="(600,70)"/>
+    <wire from="(600,70)" to="(600,80)"/>
+    <wire from="(600,80)" to="(660,80)"/>
   </circuit>
 </project>
