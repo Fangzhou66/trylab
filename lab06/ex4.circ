@@ -104,5 +104,34 @@
       <a name="output" val="true"/>
       <a name="width" val="8"/>
     </comp>
+    <comp lib="3" loc="(290,120)" name="Multiplier"/>
+    <comp lib="3" loc="(490,140)" name="Adder"/>
+    <comp lib="4" loc="(320,100)" name="Register">
+      <a name="appearance" val="logisim_evolution"/>
+    </comp>
+    <comp lib="4" loc="(530,110)" name="Register">
+      <a name="appearance" val="logisim_evolution"/>
+    </comp>
+    <wire from="(170,150)" to="(250,150)"/>
+    <wire from="(170,210)" to="(320,210)"/>
+    <wire from="(170,90)" to="(250,90)"/>
+    <wire from="(250,130)" to="(250,150)"/>
+    <wire from="(250,90)" to="(250,110)"/>
+    <wire from="(290,120)" to="(320,120)"/>
+    <wire from="(320,120)" to="(320,130)"/>
+    <wire from="(320,170)" to="(320,210)"/>
+    <wire from="(320,210)" to="(520,210)"/>
+    <wire from="(380,130)" to="(450,130)"/>
+    <wire from="(440,150)" to="(440,240)"/>
+    <wire from="(440,150)" to="(450,150)"/>
+    <wire from="(440,240)" to="(630,240)"/>
+    <wire from="(490,140)" to="(530,140)"/>
+    <wire from="(520,180)" to="(520,210)"/>
+    <wire from="(520,180)" to="(530,180)"/>
+    <wire from="(590,140)" to="(630,140)"/>
+    <wire from="(630,140)" to="(630,240)"/>
+    <wire from="(630,140)" to="(780,140)"/>
+    <wire from="(780,130)" to="(780,140)"/>
+    <wire from="(780,130)" to="(810,130)"/>
   </circuit>
 </project>
